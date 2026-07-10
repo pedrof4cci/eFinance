@@ -7,8 +7,10 @@
     private LocalDateTime date;
 
     @GetMapping
-    public ResponseEntity<List<CreditEResponse>> listAll() {
-        return ResponseEntity.ok(service.listAll());
+    public ResponseEntity<List<CreditEResponse>> listAll(
+            @RequestParam(required = false) LocalDate start,
+            @RequestParam(required = false) LocalDate end ){
+        return ResponseEntity.ok(service.listAll(start, end));
     }
 
     @PostMapping
@@ -37,8 +39,10 @@
     private LocalDateTime date;
 
     @GetMapping
-    public ResponseEntity<List<DebitEResponse>> findAll() {
-        return ResponseEntity.ok(service.findAll());
+    public ResponseEntity<List<DebitEResponse>> findAll(
+            @RequestParam(required = false) LocalDate start,
+            @RequestParam(required = false) LocalDate end ){
+        return ResponseEntity.ok(service.findAll(start, end));
     }
 
     @PostMapping
@@ -67,8 +71,10 @@
     private LocalDateTime date;
 
     @GetMapping
-    public ResponseEntity<List<DepositResponse>> findAll() {
-        return ResponseEntity.ok(service.findAll());
+    public ResponseEntity<List<DepositResponse>> findAll(
+            @RequestParam(required = false)LocalDate start,
+            @RequestParam(required = false)LocalDate end ){
+        return ResponseEntity.ok(service.findAll(start, end));
     }
 
     @PostMapping
@@ -114,6 +120,33 @@
 
 ---
 
+/economias
+
+    @GetMapping
+    public ResponseEntity<List<EconomiasResponse>> listAll(
+            @RequestParam(required = false) LocalDate start,
+            @RequestParam(required = false) LocalDate end ) {
+        return ResponseEntity.ok(service.findAll(start, end));
+    }
+
+    @PostMapping
+    public ResponseEntity<EconomiasResponse> create(@RequestBody EconomiasRequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EconomiasResponse> update(@PathVariable UUID id, @RequestBody EconomiasRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
 /type/expense
 
     private String type_name;
@@ -135,6 +168,31 @@
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@RequestBody UUID id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
+/type/eco
+
+    @GetMapping
+    public ResponseEntity<List<TypeEcoResponse>> findAll() {
+        return ResponseEntity.ok(service.listAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<TypeEcoResponse> create(@RequestBody TypeEcoRequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TypeEcoResponse> update(@PathVariable UUID id,@RequestBody TypeEcoRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

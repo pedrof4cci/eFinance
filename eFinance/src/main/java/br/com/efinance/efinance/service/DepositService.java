@@ -9,6 +9,7 @@ import br.com.efinance.efinance.repository.TypeDepositRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -21,9 +22,18 @@ public class DepositService {
     private final DepositRepository repository;
     private final TypeDepositRepository typeDepositRepository;
 
-    public List<DepositResponse> findAll() {
-        return repository.findAll()
-                .stream()
+    public List<DepositResponse> findAll(LocalDate start, LocalDate end) {
+        List<Deposit> deposits;
+
+        if(start != null && end != null) {
+            LocalDateTime startAt = start.atStartOfDay();
+            LocalDateTime endAt = end.atTime(23,59,59);
+            deposits = repository.findByDateBetween(startAt, endAt);
+        } else {
+            deposits = repository.findAll();
+        }
+
+        return deposits.stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }

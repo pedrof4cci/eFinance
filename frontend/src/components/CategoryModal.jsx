@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Tag, X, ArrowUpRight, ArrowDownRight } from 'lucide-react';
-import { createDepositType, createExpenseType } from '../api';
+import { Tag, X, ArrowUpRight, ArrowDownRight, PiggyBank } from 'lucide-react';
+import { createDepositType, createExpenseType, createSavingType } from '../api';
 
 export default function CategoryModal({ isOpen, onClose }) {
   const [loading, setLoading] = useState(false);
-  const [group, setGroup] = useState('DEPOSIT');
-  const [name, setName] = useState('');
+  const [group, setGroup]     = useState('DEPOSIT');
+  const [name, setName]       = useState('');
 
   if (!isOpen) return null;
 
@@ -13,52 +13,57 @@ export default function CategoryModal({ isOpen, onClose }) {
     e.preventDefault();
     setLoading(true);
     try {
-      if (group === 'DEPOSIT') {
-        await createDepositType({ type_name: name });
-      } else {
-        await createExpenseType({ type_name: name });
-      }
+      if (group === 'DEPOSIT') await createDepositType({ type_name: name });
+      else if (group === 'EXPENSE') await createExpenseType({ type_name: name });
+      else await createSavingType({ type_name: name });
       setName('');
       onClose();
     } catch (err) {
-      console.error('Failed to create category:', err);
+      console.error(err);
       alert('Erro ao criar categoria. Verifique o console.');
     } finally {
       setLoading(false);
     }
   };
 
+  const btnClass = group === 'DEPOSIT' ? 'btn-success' : group === 'EXPENSE' ? 'btn-danger' : 'btn-saving';
+
   return (
-    <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal" style={{ maxWidth: '420px' }}>
-        {/* Header */}
+    <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="modal" style={{ maxWidth: '400px' }}>
         <div className="modal-header">
           <div>
             <div className="modal-title">Nova Categoria</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+            <div style={{ fontSize: '0.76rem', color: 'var(--text-2)', marginTop: '0.18rem' }}>
               Organize seus lançamentos
             </div>
           </div>
           <button className="modal-close" onClick={onClose} type="button">
-            <X size={15} />
+            <X size={13} />
           </button>
         </div>
 
-        {/* Segmented */}
-        <div className="segmented">
+        <div className="segmented segmented-3">
           <button
             type="button"
             className={`segmented-btn${group === 'DEPOSIT' ? ' active income' : ''}`}
             onClick={() => setGroup('DEPOSIT')}
           >
-            <ArrowUpRight size={16} /> Receita
+            <ArrowUpRight size={14} /> Receita
           </button>
           <button
             type="button"
             className={`segmented-btn${group === 'EXPENSE' ? ' active expense' : ''}`}
             onClick={() => setGroup('EXPENSE')}
           >
-            <ArrowDownRight size={16} /> Despesa
+            <ArrowDownRight size={14} /> Despesa
+          </button>
+          <button
+            type="button"
+            className={`segmented-btn${group === 'SAVING' ? ' active saving' : ''}`}
+            onClick={() => setGroup('SAVING')}
+          >
+            <PiggyBank size={14} /> Economia
           </button>
         </div>
 
@@ -67,24 +72,19 @@ export default function CategoryModal({ isOpen, onClose }) {
             <label className="form-label">Nome da Categoria</label>
             <div style={{ position: 'relative' }}>
               <Tag
-                size={15}
+                size={13}
                 style={{
-                  position: 'absolute',
-                  left: '12px',
-                  top: '50%',
+                  position: 'absolute', left: '11px', top: '50%',
                   transform: 'translateY(-50%)',
-                  color: 'var(--text-muted)',
-                  pointerEvents: 'none',
+                  color: 'var(--text-2)', pointerEvents: 'none',
                 }}
               />
               <input
-                required
-                type="text"
-                className="form-control"
-                placeholder="Ex: Alimentação, Salário..."
+                required type="text" className="form-control"
+                placeholder="Ex: Viagem, Reserva de emergência..."
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{ paddingLeft: '2.25rem' }}
+                onChange={e => setName(e.target.value)}
+                style={{ paddingLeft: '2.1rem' }}
               />
             </div>
           </div>
@@ -95,11 +95,7 @@ export default function CategoryModal({ isOpen, onClose }) {
             <button type="button" className="btn btn-ghost" onClick={onClose}>
               Cancelar
             </button>
-            <button
-              type="submit"
-              className={`btn ${group === 'DEPOSIT' ? 'btn-primary' : 'btn-danger'}`}
-              disabled={loading}
-            >
+            <button type="submit" className={`btn ${btnClass}`} disabled={loading}>
               {loading ? 'Salvando...' : 'Criar Categoria'}
             </button>
           </div>

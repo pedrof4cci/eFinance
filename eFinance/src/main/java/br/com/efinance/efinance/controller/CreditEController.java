@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,8 +19,10 @@ public class CreditEController {
     private final CreditService service;
 
     @GetMapping
-    public ResponseEntity<List<CreditEResponse>> listAll() {
-        return ResponseEntity.ok(service.listAll());
+    public ResponseEntity<List<CreditEResponse>> listAll(
+            @RequestParam(required = false) LocalDate start,
+            @RequestParam(required = false) LocalDate end ){
+        return ResponseEntity.ok(service.listAll(start, end));
     }
 
     @PostMapping

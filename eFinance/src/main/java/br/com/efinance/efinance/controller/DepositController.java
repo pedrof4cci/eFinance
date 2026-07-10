@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,8 +19,10 @@ public class DepositController {
     private final DepositService service;
 
     @GetMapping
-    public ResponseEntity<List<DepositResponse>> findAll() {
-        return ResponseEntity.ok(service.findAll());
+    public ResponseEntity<List<DepositResponse>> findAll(
+            @RequestParam(required = false)LocalDate start,
+            @RequestParam(required = false)LocalDate end ){
+        return ResponseEntity.ok(service.findAll(start, end));
     }
 
     @PostMapping

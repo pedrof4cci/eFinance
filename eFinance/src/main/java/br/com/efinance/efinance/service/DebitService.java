@@ -9,6 +9,7 @@ import br.com.efinance.efinance.repository.TypeExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -21,9 +22,18 @@ public class DebitService {
     private final TypeExpenseRepository typeExpenseRepository;
     private final DebitExpenseRepository repository;
 
-    public List<DebitEResponse> findAll() {
-        return repository.findAll()
-                .stream()
+    public List<DebitEResponse> findAll(LocalDate start, LocalDate end) {
+        List<DebitExpense> debitExpenses;
+
+        if(start != null && end != null){
+            LocalDateTime startAt = start.atStartOfDay();
+            LocalDateTime endAt = end.atTime(23,59,59);
+            debitExpenses = repository.findByDateBetween(startAt, endAt);
+        } else {
+            debitExpenses = repository.findAll();
+        }
+
+        return debitExpenses.stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }

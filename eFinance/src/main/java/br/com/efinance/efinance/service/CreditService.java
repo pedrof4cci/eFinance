@@ -9,6 +9,7 @@ import br.com.efinance.efinance.repository.TypeExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -20,9 +21,18 @@ public class CreditService {
     private final CreditExpenseRepository repository;
     private final TypeExpenseRepository typeExpenseRepository;
 
-    public List<CreditEResponse> listAll(){
-        return repository.findAll()
-                .stream()
+    public List<CreditEResponse> listAll(LocalDate start, LocalDate end){
+        List<CreditExpense> creditExpenses;
+
+        if(start != null && end != null){
+            LocalDateTime startAt = start.atStartOfDay();
+            LocalDateTime endAt = end.atTime(23,59,59);
+            creditExpenses = repository.findByDateBetween(startAt, endAt);
+        } else {
+            creditExpenses = repository.findAll();
+        }
+
+        return creditExpenses.stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }

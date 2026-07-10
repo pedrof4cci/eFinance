@@ -31,7 +31,7 @@ public class TypeEService {
     public TypeEResponse create(TypeERequest request) {
 
         if(request.getType_name() == null || request.getType_name().isBlank()) {
-            throw new IllegalArgumentException("$O nome do tipo de despesa não pode ser vazio");
+            throw new IllegalArgumentException("O nome do tipo de despesa não pode ser vazio");
         }
 
         TypeExpense te = new TypeExpense();
@@ -41,7 +41,7 @@ public class TypeEService {
 
     public TypeEResponse update(UUID id, TypeERequest request){
         TypeExpense te = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("$id não encontrado"));
+                .orElseThrow(() -> new IllegalArgumentException("id não encontrado"));
 
         te.setType_name(request.getType_name());
         return toResponse(repository.save(te));
@@ -49,10 +49,10 @@ public class TypeEService {
 
     public void delete (UUID id){
         if (!repository.existsById(id)){
-            throw new IllegalArgumentException("$id para exclusão não encontrado.");
+            throw new IllegalArgumentException("id para exclusão não encontrado.");
         }
         if(dRepository.existsByTypeExpense_Id(id) || cRepository.existsByTypeExpense_Id(id)){
-            throw new IllegalArgumentException("$existe um vinculo de despesa atribuido nessa categoria, necessário apagar os vingulos para continuar...");
+            throw new IllegalArgumentException("existe um vinculo de despesa atribuido nessa categoria, necessário apagar os vingulos para continuar...");
         }
         repository.deleteById(id);
     }
