@@ -1,0 +1,140 @@
+/expense/credit
+
+    private UUID typeExpenseId;
+    private String description;
+    private int parcels;
+    private BigDecimal amount;
+    private LocalDateTime date;
+
+    @GetMapping
+    public ResponseEntity<List<CreditEResponse>> listAll() {
+        return ResponseEntity.ok(service.listAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<CreditEResponse> create(@RequestBody CreditERequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CreditEResponse> update(@PathVariable UUID id, @RequestBody CreditERequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
+/expense/debit
+
+    private UUID typeExpenseId;
+    private String description;
+    private BigDecimal amount;
+    private LocalDateTime date;
+
+    @GetMapping
+    public ResponseEntity<List<DebitEResponse>> findAll() {
+        return ResponseEntity.ok(service.findAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<DebitEResponse> create(@RequestBody DebitERequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<DebitEResponse> update(@PathVariable UUID id, @RequestBody DebitERequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
+/deposits
+
+    private UUID typeDepositId;
+    private String description;
+    private BigDecimal amount;
+    private LocalDateTime date;
+
+    @GetMapping
+    public ResponseEntity<List<DepositResponse>> findAll() {
+        return ResponseEntity.ok(service.findAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<DepositResponse> create(@RequestBody DepositRequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<DepositResponse> update(@PathVariable UUID id, @RequestBody DepositRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
+/type/deposit
+
+    private String type_name;
+
+    @GetMapping
+    public ResponseEntity<List<TypeDResponse>> findAll() { return ResponseEntity.ok(service.findAll()); }
+
+    @PostMapping
+    public ResponseEntity<TypeDResponse> create(@RequestBody TypeDRequest resquest) {
+        return ResponseEntity.ok(service.create(resquest));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TypeDResponse> update(@PathVariable UUID id, @RequestBody TypeDRequest resquest) {
+        return ResponseEntity.ok(service.update(id, resquest));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+---
+
+/type/expense
+
+    private String type_name;
+
+    @GetMapping
+    public ResponseEntity<List<TypeEResponse>> findAll() {
+        return ResponseEntity.ok(service.findAll());
+    }
+
+    @PostMapping
+    public ResponseEntity<TypeEResponse> create(@RequestBody TypeERequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<TypeEResponse> update(@PathVariable UUID id,@RequestBody TypeERequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@RequestBody UUID id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
