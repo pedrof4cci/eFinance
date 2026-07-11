@@ -1,8 +1,7 @@
-package br.com.efinance.efinance.dto.response;
+package br.com.efinance.efinance.dto.response.types;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 

@@ -52,4 +52,8 @@ export const deleteCreditExpense = (id) => api.delete(`/expense/credit/${id}`);
 export const deleteDebitExpense  = (id) => api.delete(`/expense/debit/${id}`);
 export const deleteDeposit       = (id) => api.delete(`/deposits/${id}`);
 
+// ── Auth ──────────────────────────────────────────────────────────────────────
+export const authLogin    = (data) => api.post('/auth/login',    data).then(r => r.data);
+export const authRegister = (data) => api.post('/auth/register', data).then(r => r.data);
+
 export default api;

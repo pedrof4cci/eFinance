@@ -1,8 +1,7 @@
-package br.com.efinance.efinance.controller;
+package br.com.efinance.efinance.controller.type;
 
-import br.com.efinance.efinance.dto.request.TypeEcoRequest;
-import br.com.efinance.efinance.dto.response.TypeEcoResponse;
-import br.com.efinance.efinance.repository.TypeEcoRepository;
+import br.com.efinance.efinance.dto.request.types.TypeEcoRequest;
+import br.com.efinance.efinance.dto.response.types.TypeEcoResponse;
 import br.com.efinance.efinance.service.TypeEcoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

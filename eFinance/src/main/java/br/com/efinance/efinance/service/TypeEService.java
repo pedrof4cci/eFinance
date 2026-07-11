@@ -1,7 +1,7 @@
 package br.com.efinance.efinance.service;
 
-import br.com.efinance.efinance.dto.request.TypeERequest;
-import br.com.efinance.efinance.dto.response.TypeEResponse;
+import br.com.efinance.efinance.dto.request.types.TypeERequest;
+import br.com.efinance.efinance.dto.response.types.TypeEResponse;
 import br.com.efinance.efinance.entity.TypeExpense;
 import br.com.efinance.efinance.repository.CreditExpenseRepository;
 import br.com.efinance.efinance.repository.DebitExpenseRepository;

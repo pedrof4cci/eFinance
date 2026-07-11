@@ -6,10 +6,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/expense': 'http://localhost:8080',
+      '/auth':     'http://localhost:8080',
+      '/expense':  'http://localhost:8080',
       '/deposits': 'http://localhost:8080',
-      '/type': 'http://localhost:8080',
-      '/economias': 'http://localhost:8080',
+      '/type':     'http://localhost:8080',
+      '/economias':'http://localhost:8080',
     }
   }
 })

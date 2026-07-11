@@ -1,12 +1,11 @@
 package br.com.efinance.efinance.service;
 
-import br.com.efinance.efinance.dto.request.TypeEcoRequest;
-import br.com.efinance.efinance.dto.response.TypeEcoResponse;
+import br.com.efinance.efinance.dto.request.types.TypeEcoRequest;
+import br.com.efinance.efinance.dto.response.types.TypeEcoResponse;
 import br.com.efinance.efinance.entity.TypeEconomia;
 import br.com.efinance.efinance.repository.EconomiaRepository;
 import br.com.efinance.efinance.repository.TypeEcoRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

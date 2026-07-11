@@ -103,41 +103,41 @@ function HeroSkeleton() {
   );
 }
 
-// ─── Savings Card (Nubank-style caixinha) ─────────────────────────────────────
+// ─── Savings Card (Premium Vault) ─────────────────────────────────────────────
 function SavingsCard({ totalSaved, monthSaved }) {
   return (
-    <div className="savings-card">
-      {/* Animated background orbs */}
+    <div className="savings-card" style={{ flex: 1 }}>
       <div className="savings-orb savings-orb-1" />
-      <div className="savings-orb savings-orb-2" />
-
-      <div className="savings-card-header">
-        <div className="savings-card-icon">
+      
+      <div className="savings-card-header" style={{ marginBottom: 'auto' }}>
+        <div className="savings-card-icon" style={{ background: 'var(--surface-3)', border: '1px solid var(--border-0)', color: 'var(--text-0)' }}>
           <PiggyBank size={18} />
         </div>
         <div>
-          <div className="savings-card-label">Caixinha de Economia</div>
-          <div className="savings-card-sub">Acumulado ao longo do tempo</div>
+          <div className="savings-card-label" style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.15em', color: 'var(--text-2)' }}>COFRE</div>
+          <div className="savings-card-sub" style={{ textTransform: 'none', letterSpacing: 0, color: 'var(--text-3)' }}>Patrimônio acumulado</div>
         </div>
       </div>
 
-      <div className="savings-total">{fmt(totalSaved)}</div>
+      <div className="savings-total" style={{ fontFamily: "'Lora', serif", fontSize: '3.2rem', margin: '2rem 0', color: 'var(--text-0)', lineHeight: 1, letterSpacing: '-0.04em' }}>
+        {fmt(totalSaved)}
+      </div>
 
       <div className="savings-divider" />
 
       <div className="savings-month-row">
         <div className="savings-month-label">
-          <ArrowUpRight size={11} style={{ color: 'var(--cyan)' }} />
+          <ArrowUpRight size={11} style={{ color: 'var(--text-1)' }} />
           Guardado este mês
         </div>
-        <div className="savings-month-value">{fmt(monthSaved)}</div>
+        <div className="savings-month-value" style={{ color: 'var(--text-0)' }}>{fmt(monthSaved)}</div>
       </div>
 
       {totalSaved > 0 && (
-        <div className="savings-bar-wrap">
+        <div className="savings-bar-wrap" style={{ background: 'var(--surface-3)', border: '1px solid var(--border-0)' }}>
           <div
             className="savings-bar-fill"
-            style={{ width: `${Math.min(100, (monthSaved / totalSaved) * 100).toFixed(1)}%` }}
+            style={{ width: `${Math.min(100, (monthSaved / totalSaved) * 100).toFixed(1)}%`, background: '#fff' }}
           />
         </div>
       )}
@@ -211,183 +211,116 @@ export default function Dashboard() {
   const tickInterval = Math.max(1, Math.floor(chartData.length / 8));
 
   return (
-    <>
-      {/* ── Hero + Side Stats ── */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', paddingBottom: '2rem' }}>
+      
+      {/* ── Premium Top Grid ── */}
       {loading ? <HeroSkeleton /> : (
-        <div className="hero-section">
-
-          {/* ── Main Balance Card ── */}
-          <div className="hero-card">
-            <div className="hero-mesh" />
-
-            <div className="hero-meta">
-              <div className="hero-dot" />
-              <span className="hero-meta-label">Saldo do mês · {monthLbl}</span>
+        <div className="dash-grid-top">
+          {/* Total Balance */}
+          <div className="premium-card">
+            <div className="card-header">
+              <span className="card-label">Saldo Atual</span>
+              <div className="card-icon">
+                <Wallet size={16} />
+              </div>
             </div>
-
-            <div className="balance-display">
-              <span className="balance-currency">R$</span>
-              <span
-                className="balance-integer"
-                style={{ color: isPositive ? 'var(--text-0)' : 'var(--rose)' }}
-              >
-                {/* strip "R$" already shown separately */}
+            <div className="balance-display" style={{ marginBottom: 0 }}>
+              <span className="balance-currency" style={{ fontSize: '1.1rem', marginTop: '0.15rem' }}>R$</span>
+              <span className="balance-integer" style={{ fontSize: '2.4rem', color: isPositive ? 'var(--text-0)' : 'var(--rose)' }}>
                 {intPart.replace('R$', '').replace('\u00a0', '').trim()}
               </span>
-              <span className="balance-cents">{centsPart}</span>
+              <span className="balance-cents" style={{ fontSize: '1.1rem' }}>{centsPart}</span>
             </div>
-
-            <div className="hero-footer">
-              <div className="hero-stat income">
-                <div className="hero-stat-icon">
-                  <ArrowUpRight size={11} />
-                </div>
-                <div className="hero-stat-info">
-                  <span className="hero-stat-label">Receitas</span>
-                  <span className="hero-stat-value">{fmt(summary.income)}</span>
-                </div>
-              </div>
-
-              <div className="hero-stat expense">
-                <div className="hero-stat-icon">
-                  <ArrowDownRight size={11} />
-                </div>
-                <div className="hero-stat-info">
-                  <span className="hero-stat-label">Despesas</span>
-                  <span className="hero-stat-value">{fmt(summary.expense)}</span>
-                </div>
-              </div>
+            <div className="card-trend" style={{ marginTop: 'auto' }}>
+              <TrendingUp size={12} /> <span style={{ opacity: 0.6 }}>Atualizado agora</span>
             </div>
           </div>
 
-          {/* ── Side Stats ── */}
-          <div className="side-stats">
+          {/* Income */}
+          <div className="premium-card">
+            <div className="card-header">
+              <span className="card-label">Receitas</span>
+              <div className="card-icon income"><ArrowUpRight size={16} /></div>
+            </div>
+            <div className="card-amount income">{fmt(summary.income)}</div>
+            <div className="card-trend">
+              <ArrowUpRight size={12} color="var(--emerald)" /> <span style={{ color: 'var(--emerald)' }}>Entradas do mês</span>
+            </div>
+          </div>
 
-            <div className="stat-card income">
-              <div className="stat-card-orb" />
-              <div className="stat-card-top">
-                <span className="stat-card-label">Receitas</span>
-                <div className="stat-card-icon"><ArrowUpRight size={15} /></div>
-              </div>
-              <div className="stat-card-amount">{fmt(summary.income)}</div>
-              <div className="stat-card-trend">
-                <ArrowUpRight size={10} /> Entradas
+          {/* Expense */}
+          <div className="premium-card">
+            <div className="card-header">
+              <span className="card-label">Despesas</span>
+              <div className="card-icon expense"><ArrowDownRight size={16} /></div>
+            </div>
+            <div className="card-amount expense">{fmt(summary.expense)}</div>
+            <div className="card-trend">
+              <ArrowDownRight size={12} color="var(--rose)" /> <span style={{ color: 'var(--rose)' }}>Saídas do mês</span>
+            </div>
+          </div>
+
+          {/* Monthly Savings */}
+          <div className="premium-card">
+            <div className="card-header">
+              <span className="card-label">Economia no Mês</span>
+              <div className="card-icon" style={{ color: 'var(--text-0)', borderColor: 'rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.03)' }}>
+                <PiggyBank size={16} />
               </div>
             </div>
-
-            <div className="stat-card expense">
-              <div className="stat-card-orb" />
-              <div className="stat-card-top">
-                <span className="stat-card-label">Despesas</span>
-                <div className="stat-card-icon"><ArrowDownRight size={15} /></div>
-              </div>
-              <div className="stat-card-amount">{fmt(summary.expense)}</div>
-              <div className="stat-card-trend">
-                <ArrowDownRight size={10} /> Saídas
-              </div>
+            <div className="card-amount" style={{ color: 'var(--text-0)' }}>{fmt(savings.month)}</div>
+            <div className="card-trend">
+              <PiggyBank size={12} style={{ color: 'var(--text-1)' }} /> <span style={{ color: 'var(--text-1)' }}>Guardado {monthLbl.split(' ')[0]}</span>
             </div>
-
-            <div className="stat-card saving">
-              <div className="stat-card-orb" />
-              <div className="stat-card-top">
-                <span className="stat-card-label">Economia</span>
-                <div className="stat-card-icon"><PiggyBank size={15} /></div>
-              </div>
-              <div className="stat-card-amount">{fmt(savings.month)}</div>
-              <div className="stat-card-trend">
-                <PiggyBank size={10} /> Guardado este mês
-              </div>
-            </div>
-
           </div>
         </div>
       )}
 
-      {/* ── Savings Card ── */}
+      {/* ── Main Panel (Chart + Savings Vault) ── */}
       {!loading && (
-        <SavingsCard totalSaved={savings.total} monthSaved={savings.month} />
-      )}
-
-      {/* ── Trend Chart ── */}
-      {!loading && (
-        <div className="chart-panel">
-          <div className="chart-panel-header">
-            <div>
-              <div className="chart-panel-title">Saldo acumulado</div>
-              <div className="chart-panel-sub">
-                Evolução dia a dia no mês atual
+        <div className="dash-grid-main">
+          
+          {/* Trend Chart */}
+          <div className="chart-panel">
+            <div className="chart-panel-header">
+              <div>
+                <div className="chart-panel-title">Evolução do Saldo</div>
+                <div className="chart-panel-sub" style={{ textTransform: 'none', letterSpacing: 0 }}>Desempenho diário no mês atual</div>
               </div>
             </div>
-            <div className="chart-legend">
-              <div
-                className="chart-legend-dot"
-                style={{ background: 'var(--brand-light)' }}
-              />
-              Saldo
-            </div>
+
+            {chartData.length === 0 || chartData.every(d => d.balance === 0) ? (
+              <div className="state-center" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: 0.5, padding: '3rem' }}>
+                <TrendingUp size={32} style={{ marginBottom: '1rem' }} />
+                <p>Nenhuma transação para exibir.</p>
+              </div>
+            ) : (
+              <div className="chart-area-wrapper" style={{ flex: 1, minHeight: 240, marginTop: '1.5rem' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+                    <defs>
+                      <linearGradient id="balanceGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%"   stopColor="#ffffff" stopOpacity={0.15} />
+                        <stop offset="80%"  stopColor="#ffffff" stopOpacity={0.02} />
+                        <stop offset="100%" stopColor="#ffffff" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.04)" vertical={false} />
+                    <XAxis dataKey="day" tick={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fill: 'var(--text-3)' }} axisLine={false} tickLine={false} interval={tickInterval} />
+                    <YAxis hide domain={['auto', 'auto']} />
+                    <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--border-1)', strokeWidth: 1 }} />
+                    <Area type="monotone" dataKey="balance" stroke="#ffffff" strokeWidth={2} fill="url(#balanceGrad)" dot={false} activeDot={{ r: 4, fill: '#ffffff', stroke: 'var(--surface-2)', strokeWidth: 2 }} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            )}
           </div>
 
-          {chartData.length === 0 || chartData.every(d => d.balance === 0) ? (
-            <div className="state-center" style={{ padding: '3rem 2rem' }}>
-              <TrendingUp size={40} />
-              <p>Sem dados para exibir.<br />Adicione transações para ver a tendência.</p>
-            </div>
-          ) : (
-            <div className="chart-area-wrapper" style={{ height: 220 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={chartData}
-                  margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
-                >
-                  <defs>
-                    <linearGradient id="balanceGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%"   stopColor="#6366f1" stopOpacity={0.3} />
-                      <stop offset="80%"  stopColor="#6366f1" stopOpacity={0.04} />
-                      <stop offset="100%" stopColor="#6366f1" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
+          {/* Savings Vault Card */}
+          <SavingsCard totalSaved={savings.total} monthSaved={savings.month} />
 
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="rgba(255,255,255,.04)"
-                    vertical={false}
-                  />
-
-                  <XAxis
-                    dataKey="day"
-                    tick={{ fontFamily: "'DM Mono', monospace", fontSize: 10, fill: 'var(--text-3)' }}
-                    axisLine={false}
-                    tickLine={false}
-                    interval={tickInterval}
-                  />
-
-                  <YAxis
-                    hide
-                    domain={['auto', 'auto']}
-                  />
-
-                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--border-1)', strokeWidth: 1 }} />
-
-                  <Area
-                    type="monotone"
-                    dataKey="balance"
-                    stroke="var(--brand-light)"
-                    strokeWidth={2}
-                    fill="url(#balanceGrad)"
-                    dot={false}
-                    activeDot={{
-                      r: 4,
-                      fill: 'var(--brand)',
-                      stroke: 'var(--surface-2)',
-                      strokeWidth: 2,
-                    }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          )}
         </div>
       )}
-    </>
+    </div>
   );
 }
