@@ -85,7 +85,7 @@ export default function TransactionModal({ isOpen, onClose, onSuccess, transacti
           ? await updateDeposit(transaction.id, payload)
           : await createDeposit(payload);
       } else if (group === 'SAVING') {
-        const payload = { ...basePayload, typeEcoId: formData.typeId };
+        const payload = { ...basePayload, idTypeEco: formData.typeId };
         isEdit
           ? await updateSaving(transaction.id, payload)
           : await createSaving(payload);

@@ -9,6 +9,7 @@ export default defineConfig({
       '/expense': 'http://localhost:8080',
       '/deposits': 'http://localhost:8080',
       '/type': 'http://localhost:8080',
+      '/economias': 'http://localhost:8080',
     }
   }
 })
