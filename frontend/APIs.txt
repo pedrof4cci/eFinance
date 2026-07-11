@@ -196,3 +196,25 @@
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+---
+
+@RequestMapping("/auth")
+
+    @PostMapping("/register")
+    public ResponseEntity<UserResponse> create(@RequestBody UserRequest request) {
+        return ResponseEntity.ok(service.create(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse> login(@RequestBody UserRequest request) {
+        return ResponseEntity.ok(service.login(request));
+    }
+
+    public class UserRequest {
+    private String email;
+    private String password;
+
+    public class UserResponse {
+    private UUID id;
+    private String email;

@@ -1,4 +1,4 @@
-package br.com.efinance.efinance.dto.request;
+package br.com.efinance.efinance.dto.request.types;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

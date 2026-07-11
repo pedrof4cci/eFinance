@@ -6,17 +6,25 @@ import {
   Search,
   Wallet,
   ChevronRight,
+  LogOut,
+  PiggyBank
 } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import Transactions from './components/Transactions';
+import SavingsPage from './components/SavingsPage';
+import LoginPage from './components/LoginPage';
+import RegisterPage from './components/RegisterPage';
 
 const NAV_ITEMS = [
   { id: 'dashboard',    label: 'Dashboard',   icon: LayoutDashboard },
+  { id: 'savings',      label: 'Cofres',      icon: PiggyBank },
   { id: 'transactions', label: 'Transações',  icon: ArrowRightLeft },
 ];
 
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab,  setActiveTab]  = useState('dashboard');
+  const [authPage,   setAuthPage]   = useState('login');   // 'login' | 'register'
+  const [user,       setUser]       = useState(null);      // null = not logged in
 
   const greeting = (() => {
     const h = new Date().getHours();
@@ -25,6 +33,35 @@ function App() {
     return 'Boa noite';
   })();
 
+  // ── Auth handlers ──
+  const handleLogin    = (userData) => setUser(userData);
+  const handleLogout   = () => { setUser(null); setAuthPage('login'); setActiveTab('dashboard'); };
+
+  // ── Initials helper ──
+  const getInitials = (name) => {
+    if (!name) return 'U';
+    return name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+  };
+
+  // ── Auth screens ──
+  if (!user) {
+    return authPage === 'login' ? (
+      <LoginPage
+        onLogin={handleLogin}
+        onGoRegister={() => setAuthPage('register')}
+      />
+    ) : (
+      <RegisterPage
+        onGoLogin={() => setAuthPage('login')}
+      />
+    );
+  }
+
+  // ── Main App ──
   return (
     <div className="app-container">
       {/* ── Sidebar ── */}
@@ -60,11 +97,19 @@ function App() {
 
         <div className="sidebar-footer">
           <div className="sidebar-footer-inner">
-            <div className="avatar">PF</div>
-            <div>
-              <div className="sidebar-user-name">Pedro F.</div>
+            <div className="avatar">{getInitials(user?.email)}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="sidebar-user-name">{user?.email ?? 'Usuário'}</div>
               <div className="sidebar-user-role">Proprietário</div>
             </div>
+            <button
+              className="icon-btn"
+              title="Sair"
+              onClick={handleLogout}
+              style={{ marginLeft: 'auto', flexShrink: 0 }}
+            >
+              <LogOut size={13} />
+            </button>
           </div>
         </div>
       </aside>
@@ -75,8 +120,13 @@ function App() {
           <div className="page-title-wrap">
             {activeTab === 'dashboard' ? (
               <>
-                <h1>{greeting}, Pedro 👋</h1>
+                <h1>{greeting}, {user?.email ?? 'usuário'} 👋</h1>
                 <p>Visão geral das suas finanças</p>
+              </>
+            ) : activeTab === 'savings' ? (
+              <>
+                <h1>Cofres</h1>
+                <p>Gestão das suas economias por categoria</p>
               </>
             ) : (
               <>
@@ -102,6 +152,7 @@ function App() {
         </header>
 
         {activeTab === 'dashboard'    && <Dashboard />}
+        {activeTab === 'savings'      && <SavingsPage />}
         {activeTab === 'transactions' && <Transactions />}
       </main>
     </div>

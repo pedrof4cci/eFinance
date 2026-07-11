@@ -1,7 +1,7 @@
-package br.com.efinance.efinance.controller;
+package br.com.efinance.efinance.controller.type;
 
-import br.com.efinance.efinance.dto.request.TypeDRequest;
-import br.com.efinance.efinance.dto.response.TypeDResponse;
+import br.com.efinance.efinance.dto.request.types.TypeDRequest;
+import br.com.efinance.efinance.dto.response.types.TypeDResponse;
 import br.com.efinance.efinance.service.TypeDService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
